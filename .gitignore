@@ -1,0 +1,7 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Real patient-level data stays local only — not pushed to GitHub
+data/

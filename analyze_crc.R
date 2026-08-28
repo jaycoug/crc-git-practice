@@ -29,13 +29,15 @@ source("CRC.R")
 
 
 # 5. Check frequency tables for the new variables fit.factor and insurance.factor, both from the "data" object created after sourcing CRC.R
-
+table(data$fit.factor)
+table(data$insurance.factor)
 
 # 6. Create a data_subset variable with only columns record_id, calculatedage, fit.factor, insurance.factor
-
+data_subset <- data[,c("record_id","calculatedage","fit.factor","insurance.factor")]
 
 # 6b. Check summary statistics for column value ranges. Filter out obvious outliers using base R
-
+summary(data_subset)
+data_subset <- data_subset[data_subset$calculatedage<120,] #set condition
 
 # 7. Use tools from the dplyr package to calculate the average age by FIT result
 
